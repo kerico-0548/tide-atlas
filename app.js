@@ -60,7 +60,7 @@
   function drawMap(){map.innerHTML=M.chart(g,chartData());map.setAttribute('aria-label',t('filterMap'));$('coords').textContent=`${String(G.x(focus)+1).padStart(2,'0')}° E   ${String(G.ROWS-G.y(focus)).padStart(2,'0')}° N`;view();}
   function view(){
     const box=$('viewport').getBoundingClientRect();if(!box.width||!box.height)return;
-    const ratio=box.width/box.height, bw=Math.max(M.W,M.H*ratio),bh=bw/ratio,w=bw/cam.zoom,h=bh/cam.zoom;
+    const ratio=box.width/box.height, bw=Math.max(M.W,(mobile()?M.H:M.H-36)*ratio),bh=bw/ratio,w=bw/cam.zoom,h=bh/cam.zoom;
     const bound=(v,min,max)=>max<min?(min+max)/2:Math.max(min,Math.min(max,v));
     cam.cx=bound(cam.cx,w/2,M.W-w/2);cam.cy=bound(cam.cy,h/2,M.H-h/2);
     map.setAttribute('viewBox',[cam.cx-w/2,cam.cy-h/2,w,h].join(' '));
