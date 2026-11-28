@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f4eb">
+  <meta name="description" content="Атлас приливов — пошаговая стратегия о племенах архипелага. Исследуйте острова, развивайте технологии и ведите свой народ к победе.">
+  <title>Атлас приливов · Tide Atlas</title>
+  <link rel="icon" href="./compass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./art.js"></script>
+  <script defer src="./map.js"></script>
+  <script defer src="./words.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <a href="#board" class="brand"><img src="./compass.svg" width="38" height="38" alt=""><span>Tide Atlas</span></a>
+    <nav id="nav"></nav><div id="settingsButton"></div>
+  </div></header>
+  <main id="board">
+    <div class="heading"><div><div class="kicker" id="campaign"></div><h1 id="worldName"></h1></div><button id="newWorld" class="button ghost"></button></div>
+    <div class="layout">
+      <section class="board-card">
+        <div class="map-header"><div class="map-title" id="mapTitle"></div><div class="map-status" id="mapStatus"></div></div>
+        <div class="viewport" id="viewport">
+          <svg id="map" xmlns="http://www.w3.org/2000/svg" role="application" tabindex="0"></svg>
+          <div class="map-tools" id="mapTools"></div>
+          <span class="map-coord" id="coords"></span>
+        </div>
+        <div class="board-footer" id="boardFooter"></div>
+      </section>
+      <aside class="command">
+        <section class="faction-card"><div class="faction" id="faction"></div><div id="economy" class="economy"></div></section>
+        <section class="detail-card" id="detail"></section>
+        <div class="turn-block" id="turnBlock"></div>
+      </aside>
+    </div>
+    <div class="below"><section class="journal"><div class="journal-head" id="journalHead"></div><div id="entries"></div></section><section class="objective" id="objective"></section></div>
+  </main>
+  <dialog id="dialog"><div id="dialogBody"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Для игры включите JavaScript. Enable JavaScript to play.</noscript>
+</body>
+</html>
